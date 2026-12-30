@@ -1,0 +1,21 @@
+title: The Security Journal
+description: Cybersecurity write-ups, penetration testing, CTF challenges, and security research.
+author: Adil Khan
+
+url: "https://adil-khan7860.github.io"
+baseurl: "/The-Security-Journal"
+
+markdown: kramdown
+highlighter: rouge
+
+permalink: /:categories/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

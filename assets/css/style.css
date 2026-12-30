@@ -1,0 +1,287 @@
+:root {
+    --background: #0b0f0c;
+    --surface: #111813;
+    --border: #26352a;
+    --text: #e1e9e2;
+    --muted: #91a095;
+    --green: #50d890;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: "JetBrains Mono", monospace;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+.site-header {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.nav-container {
+    width: min(1100px, 90%);
+    margin: auto;
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.terminal-symbol,
+.hero h1 span {
+    color: var(--green);
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+nav a[aria-current="page"],
+nav a:hover,
+.post-card a:hover {
+    color: var(--green);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+}
+
+.hero {
+    padding: 110px 0 90px;
+    max-width: 850px;
+}
+
+.terminal-line {
+    color: var(--green);
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 60px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    max-width: 680px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 11px 20px;
+    border-radius: 5px;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.primary {
+    background: var(--green);
+    color: #07110b;
+    font-weight: bold;
+}
+
+.primary:hover {
+    background: #7af0ad;
+}
+
+.secondary {
+    border: 1px solid var(--border);
+}
+
+.secondary:hover {
+    border-color: var(--green);
+}
+
+.section {
+    padding: 45px 0;
+}
+
+.section h2 {
+    color: var(--green);
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.section > .muted {
+    margin-bottom: 25px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+.card h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.card p,
+.post-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.post-card {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.post-date {
+    color: var(--green);
+    font-size: 11px;
+}
+
+.post-card h3 {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.site-footer {
+    margin-top: 80px;
+    padding: 30px 5%;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Markdown content (pages and posts) */
+.content {
+    max-width: 75ch;
+    padding: 60px 0 0;
+    overflow-wrap: break-word;
+}
+
+.content h1,
+.content h2,
+.content h3 {
+    line-height: 1.3;
+    margin: 1.6em 0 0.6em;
+}
+
+.content > :first-child {
+    margin-top: 0;
+}
+
+.content p,
+.content ul,
+.content ol,
+.content pre,
+.content blockquote,
+.content table {
+    margin-bottom: 1em;
+}
+
+.content ul,
+.content ol {
+    padding-left: 1.5em;
+}
+
+.content a {
+    color: var(--green);
+    text-decoration: underline;
+}
+
+.content img {
+    max-width: 100%;
+    height: auto;
+}
+
+.content pre,
+.content table {
+    display: block;
+    overflow-x: auto;
+}
+
+.content pre {
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.content blockquote {
+    padding-left: 16px;
+    border-left: 3px solid var(--border);
+    color: var(--muted);
+}
+
+.content th,
+.content td {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+}
+
+@media (max-width: 750px) {
+    .nav-container {
+        padding: 20px 0;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 70px 0;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+}
